@@ -144,7 +144,7 @@ For air-gapped environments, custom base images, or when you need to build your 
 ### Prerequisites
 
 1. **Obtain the tarball** from Socket (e.g., `socket-firewall-1.1.94.arm64.tgz`)
-2. **OpenResty base image** - Compatible with `openresty/openresty:1.31.1.1-3-alpine` or similar
+2. **OpenResty base image** - Use `openresty/openresty:1.31.9.1-1-alpine` or a later release
 
 ### Installation Steps
 
@@ -153,7 +153,7 @@ For air-gapped environments, custom base images, or when you need to build your 
 Create a `Dockerfile` in your project directory:
 
 ```dockerfile
-FROM openresty/openresty:1.31.1.1-3-alpine
+FROM openresty/openresty:1.31.9.1-1-alpine
 
 # Copy and extract the Socket Firewall tarball
 COPY socket-firewall-1.1.94.arm64.tgz /app/install/socket-firewall-1.1.94.arm64.tgz
