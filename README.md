@@ -174,20 +174,12 @@ RUN cd /tmp && \
     git clone --branch v0.17.2 --depth 1 https://github.com/ledgetech/lua-resty-http.git && \
     test "$(git -C lua-resty-http rev-parse HEAD)" = 183310324026120ab7eaf5dd82b9be90ae63aadf && \
     cp -r lua-resty-http/lib/resty/* /usr/local/openresty/lualib/resty/ && \
-    # Install lua-resty-openssl (needed for HTTPS)
-    git clone --branch 1.8.0 --depth 1 https://github.com/fffonion/lua-resty-openssl.git && \
-    test "$(git -C lua-resty-openssl rev-parse HEAD)" = 16faff4c825eab8d5a78cfabe07adec69d9e2fa5 && \
-    cp -r lua-resty-openssl/lib/resty/* /usr/local/openresty/lualib/resty/ && \
-    # Install lua-resty-redis (needed for Redis caching)
-    git clone --branch v0.33 --depth 1 https://github.com/openresty/lua-resty-redis.git && \
-    test "$(git -C lua-resty-redis rev-parse HEAD)" = 3fdc727f176f565adca8c2b350a636bd74e93de2 && \
-    cp lua-resty-redis/lib/resty/redis.lua /usr/local/openresty/lualib/resty/ && \
     # Install the Prometheus metrics library (needed for /metrics)
     git clone --branch 0.20240525 --depth 1 https://github.com/knyar/nginx-lua-prometheus.git && \
     test "$(git -C nginx-lua-prometheus rev-parse HEAD)" = eb15e1bb3e3c6a42ef6d04fc4cb0e98f79bc75ea && \
     cp nginx-lua-prometheus/prometheus.lua nginx-lua-prometheus/prometheus_keys.lua \
        nginx-lua-prometheus/prometheus_resty_counter.lua /usr/local/openresty/lualib/ && \
-    rm -rf /tmp/lua-resty-http /tmp/lua-resty-openssl /tmp/lua-resty-redis /tmp/nginx-lua-prometheus
+    rm -rf /tmp/lua-resty-http /tmp/nginx-lua-prometheus
 
 WORKDIR /app
 
